@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NexaLink – Red social moderna: perfiles, publicaciones e interacciones en tiempo real." />
+  <title>NexaLink – Red Social</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== SPLASH ===== -->
+  <div id="splash" class="splash">
+    <div class="splash-content">
+      <div class="splash-icon">
+        <svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26" fill="url(#sg)"/><path d="M17 35c3-6 9-9 11-9s8 3 11 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="21" r="5" fill="#fff"/><defs><linearGradient id="sg" x1="0" y1="0" x2="56" y2="56"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
+      </div>
+      <h1>NexaLink</h1>
+      <p>Conéctate · Comparte · Inspira</p>
+      <div class="splash-bar"><div class="splash-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ===== AUTH ===== -->
+  <div id="authScreen" class="auth-screen hidden">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26" fill="url(#ag)"/><path d="M17 35c3-6 9-9 11-9s8 3 11 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="21" r="5" fill="#fff"/><defs><linearGradient id="ag" x1="0" y1="0" x2="56" y2="56"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
+        <h2>NexaLink</h2>
+      </div>
+      <h1 class="auth-headline">Tu mundo.<br/>Tu comunidad.<br/><span>Tu voz.</span></h1>
+      <p class="auth-sub">Únete a millones de personas que comparten ideas, descubren contenido y crean conexiones reales.</p>
+      <div class="auth-features">
+        <div class="auth-feat"><span>🌟</span><span>Perfil personalizable</span></div>
+        <div class="auth-feat"><span>🔥</span><span>Feed en tiempo real</span></div>
+        <div class="auth-feat"><span>💬</span><span>Interacciones sociales</span></div>
+        <div class="auth-feat"><span>🔍</span><span>Descubre tendencias</span></div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Iniciar Sesión</button>
+          <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Registrarse</button>
+        </div>
+
+        <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+          <div class="field-group">
+            <label>Usuario</label>
+            <input type="text" id="loginUser" placeholder="@tu_usuario" autocomplete="username" required />
+          </div>
+          <div class="field-group">
+            <label>Contraseña</label>
+            <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn-grad" id="btnLogin">Entrar a NexaLink</button>
+          <div class="demo-chip">
+            <span>👤</span> Demo rápido: <b>demo</b> / <b>1234</b>
+          </div>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden" onsubmit="handleRegister(event)">
+          <div class="field-row">
+            <div class="field-group"><label>Nombre</label><input type="text" id="regName" placeholder="Ana" required /></div>
+            <div class="field-group"><label>Apellido</label><input type="text" id="regLast" placeholder="García" required /></div>
+          </div>
+          <div class="field-group">
+            <label>Usuario</label>
+            <input type="text" id="regUser" placeholder="ana_garcia" required />
+          </div>
+          <div class="field-group">
+            <label>Correo electrónico</label>
+            <input type="email" id="regEmail" placeholder="ana@ejemplo.com" required />
+          </div>
+          <div class="field-group">
+            <label>Contraseña</label>
+            <input type="password" id="regPass" placeholder="Mínimo 6 caracteres" required />
+          </div>
+          <div class="field-group">
+            <label>Biografía <span style="color:var(--text3)">(opcional)</span></label>
+            <textarea id="regBio" placeholder="Cuéntanos sobre ti..."></textarea>
+          </div>
+          <button type="submit" class="btn-grad" id="btnRegister">Crear cuenta gratis</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP ===== -->
+  <div id="app" class="hidden">
+
+    <!-- TOP NAV BAR -->
+    <header class="topnav">
+      <div class="topnav-inner">
+        <a class="topnav-brand" href="#" onclick="navigateTo('feed')">
+          <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="url(#tnb)"/><path d="M12 26c2-4 6-6 8-6s6 2 8 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="15" r="4" fill="#fff"/><defs><linearGradient id="tnb" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
+          <span>NexaLink</span>
+        </a>
+
+        <!-- Search bar in header -->
+        <div class="topnav-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="globalSearch" placeholder="Buscar usuarios, hashtags, publicaciones..." oninput="globalSearchFn()" />
+          <div id="globalSearchDropdown" class="search-dropdown hidden"></div>
+        </div>
+
+        <div class="topnav-right">
+          <button class="tnav-btn" id="btn-tn-feed" onclick="navigateTo('feed')" title="Inicio">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </button>
+          <button class="tnav-btn" id="btn-tn-explore" onclick="navigateTo('explore')" title="Explorar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+          <button class="tnav-btn" id="btn-tn-messages" onclick="navigateTo('messages')" title="Mensajes">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </button>
+          <button class="tnav-btn notif-btn" id="btn-tn-notifications" onclick="navigateTo('notifications')" title="Notificaciones">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-badge hidden" id="notifBadge"></span>
+          </button>
+          <button class="tnav-btn new-post-btn" onclick="openNewPostModal()" title="Nueva publicación">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Publicar</span>
+          </button>
+          <div class="user-menu-wrap">
+            <button class="user-chip" onclick="toggleUserMenu()" id="userChip">
+              <div class="user-chip-av" id="userChipAv"></div>
+              <div class="user-chip-info">
+                <span class="user-chip-name" id="userChipName"></span>
+                <span class="user-chip-handle" id="userChipHandle"></span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="user-dropdown hidden" id="userDropdown">
+              <a onclick="navigateTo('profile');closeUserMenu()">👤 Mi perfil</a>
+              <a onclick="openEditProfile();closeUserMenu()">✏️ Editar perfil</a>
+              <a onclick="navigateTo('messages');closeUserMenu()">💬 Mensajes</a>
+              <div class="dropdown-divider"></div>
+              <a onclick="logout()" class="logout-link">🚪 Cerrar sesión</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="app-layout">
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar-left">
+        <nav class="side-nav">
+          <button class="side-nav-btn active" id="snav-feed" onclick="navigateTo('feed')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Inicio</span>
+          </button>
+          <button class="side-nav-btn" id="snav-explore" onclick="navigateTo('explore')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <span>Explorar</span>
+          </button>
+          <button class="side-nav-btn" id="snav-notifications" onclick="navigateTo('notifications')" style="position:relative">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Notificaciones</span>
+            <span class="side-notif-dot hidden" id="sideNotifDot"></span>
+          </button>
+          <button class="side-nav-btn" id="snav-messages" onclick="navigateTo('messages')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Mensajes</span>
+          </button>
+          <button class="side-nav-btn" id="snav-profile" onclick="navigateTo('profile')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Mi Perfil</span>
+          </button>
+          <div class="side-divider"></div>
+          <button class="side-new-post" onclick="openNewPostModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nueva publicación
+          </button>
+        </nav>
+
+        <!-- Profile mini-card in sidebar -->
+        <div class="sidebar-user-card" id="sidebarUserCard">
+          <div class="suc-avatar" id="sucAvatar" onclick="navigateTo('profile')"></div>
+          <div class="suc-info">
+            <div class="suc-name" id="sucName"></div>
+            <div class="suc-handle" id="sucHandle"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER CONTENT -->
+      <section class="center-col">
+
+        <!-- PAGE: FEED -->
+        <div id="pageFeed" class="page-section active">
+          <div class="page-section-header">
+            <h2>Para ti</h2>
+            <div class="feed-tabs">
+              <button class="feed-tab active" id="ftabAll" onclick="switchFeedTab('all')">Todo</button>
+              <button class="feed-tab" id="ftabFollowing" onclick="switchFeedTab('following')">Siguiendo</button>
+            </div>
+          </div>
+
+          <!-- Story Bar -->
+          <div class="story-row" id="storyBar"></div>
+
+          <!-- Compose quick -->
+          <div class="compose-quick" onclick="openNewPostModal()">
+            <div class="cq-avatar" id="cqAvatar"></div>
+            <div class="cq-placeholder">¿Qué está pasando?</div>
+            <div class="cq-actions">
+              <span title="Foto">📷</span>
+              <span title="Video">🎬</span>
+              <span title="Hashtag">#</span>
+            </div>
+          </div>
+
+          <!-- Feed list -->
+          <div id="feedList"></div>
+        </div>
+
+        <!-- PAGE: EXPLORE -->
+        <div id="pageExplore" class="page-section hidden">
+          <div class="page-section-header">
+            <h2>Explorar</h2>
+          </div>
+          <div class="explore-search-bar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="exploreSearchInput" placeholder="Buscar usuarios, hashtags, publicaciones..." oninput="doSearch()" />
+          </div>
+          <div id="exploreMainContent">
+            <div class="explore-grid" id="exploreGrid"></div>
+          </div>
+          <div id="searchResultsPane" class="hidden"></div>
+        </div>
+
+        <!-- PAGE: NOTIFICATIONS -->
+        <div id="pageNotifications" class="page-section hidden">
+          <div class="page-section-header">
+            <h2>Notificaciones</h2>
+            <button class="text-btn" onclick="clearAllNotifs()">Marcar todo leído</button>
+          </div>
+          <div id="notifList"></div>
+        </div>
+
+        <!-- PAGE: MESSAGES -->
+        <div id="pageMessages" class="page-section hidden">
+          <div class="page-section-header">
+            <h2>Mensajes</h2>
+            <button class="text-btn" onclick="showToast('✏️ Nuevo mensaje (demo)')">+ Nuevo</button>
+          </div>
+          <div id="chatList"></div>
+        </div>
+
+        <!-- PAGE: PROFILE (own) -->
+        <div id="pageProfile" class="page-section hidden">
+          <div class="profile-cover" id="profileCover">
+            <div class="profile-cover-overlay"></div>
+          </div>
+          <div class="profile-body">
+            <div class="profile-top-row">
+              <div class="profile-avatar-wrap">
+                <div class="profile-avatar" id="profileAvatar"></div>
+              </div>
+              <div class="profile-top-actions">
+                <button class="btn-outline" onclick="openEditProfile()">✏️ Editar perfil</button>
+                <button class="btn-outline" onclick="navigateTo('messages')">💬</button>
+              </div>
+            </div>
+            <div class="profile-meta">
+              <h2 class="profile-name" id="profileName"></h2>
+              <p class="profile-handle" id="profileHandle"></p>
+              <p class="profile-bio" id="profileBio"></p>
+              <div class="profile-extra" id="profileExtra"></div>
+            </div>
+            <div class="profile-stats-row">
+              <button class="pstat" onclick="showToast('Publicaciones')"><b id="statPosts">0</b> <span>Publicaciones</span></button>
+              <button class="pstat" onclick="showToast('Seguidores')"><b id="statFollowers">0</b> <span>Seguidores</span></button>
+              <button class="pstat" onclick="showToast('Siguiendo')"><b id="statFollowing">0</b> <span>Siguiendo</span></button>
+            </div>
+          </div>
+          <div class="profile-tabs-bar">
+            <button class="ptab active" id="ptabPosts" onclick="switchProfileTab('posts')">📸 Publicaciones</button>
+            <button class="ptab" id="ptabSaved" onclick="switchProfileTab('saved')">🔖 Guardados</button>
+            <button class="ptab" id="ptabLiked" onclick="switchProfileTab('liked')">❤️ Me gusta</button>
+          </div>
+          <div id="profilePostsContent"></div>
+          <div id="profileSavedContent" class="hidden"></div>
+          <div id="profileLikedContent" class="hidden"></div>
+        </div>
+
+        <!-- PAGE: OTHER USER PROFILE -->
+        <div id="pageOtherProfile" class="page-section hidden">
+          <div class="profile-cover" id="otherCover"></div>
+          <div class="profile-body">
+            <div class="profile-top-row">
+              <div class="profile-avatar-wrap">
+                <div class="profile-avatar" id="otherAvatar"></div>
+              </div>
+              <div class="profile-top-actions" id="otherTopActions"></div>
+            </div>
+            <div class="profile-meta">
+              <h2 class="profile-name" id="otherName"></h2>
+              <p class="profile-handle" id="otherHandle"></p>
+              <p class="profile-bio" id="otherBio"></p>
+            </div>
+            <div class="profile-stats-row">
+              <span class="pstat"><b id="otherStatPosts">0</b> <span>Publicaciones</span></span>
+              <span class="pstat"><b id="otherStatFollowers">0</b> <span>Seguidores</span></span>
+              <span class="pstat"><b id="otherStatFollowing">0</b> <span>Siguiendo</span></span>
+            </div>
+          </div>
+          <div class="profile-tabs-bar">
+            <button class="ptab active">📸 Publicaciones</button>
+          </div>
+          <div id="otherPostsList"></div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="sidebar-right">
+
+        <!-- Trends -->
+        <div class="right-card" id="trendingCard">
+          <div class="right-card-title">🔥 Tendencias</div>
+          <div id="trendingList"></div>
+        </div>
+
+        <!-- Suggestions -->
+        <div class="right-card">
+          <div class="right-card-title">👥 Quién seguir</div>
+          <div id="suggestionList"></div>
+        </div>
+
+        <!-- Footer -->
+        <p class="sidebar-footer">© 2026 NexaLink · Programación Móvil</p>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- ===== MODALS ===== -->
+
+  <!-- New Post Modal -->
+  <div id="newPostModal" class="modal-bg hidden" onclick="closeNewPostModal(event)">
+    <div class="modal-box" id="newPostBox">
+      <div class="modal-header">
+        <h3>Nueva Publicación</h3>
+        <button class="modal-close" onclick="closeNewPostModalFn()">✕</button>
+      </div>
+      <div class="new-post-compose">
+        <div class="npc-avatar" id="npcAvatar"></div>
+        <div class="npc-right">
+          <textarea id="postContent" placeholder="¿Qué está pasando?" maxlength="500"></textarea>
+          <div class="npc-char"><span id="charCount">0</span>/500</div>
+          <div id="npImageWrap" class="hidden">
+            <div class="np-img-preview">
+              <img id="npImagePreview" src="" alt="" />
+              <button onclick="removeNpImage()">✕</button>
+            </div>
+          </div>
+          <div class="npc-divider"></div>
+          <div class="npc-toolbar">
+            <div class="npc-tools">
+              <button class="npc-tool" onclick="triggerNpImage()" title="Foto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button>
+              <button class="npc-tool" onclick="insertEmoji('😄')" title="Emoji"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 13s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
+              <button class="npc-tool" onclick="insertHashtag()" title="Hashtag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg></button>
+              <button class="npc-tool" onclick="insertLocation()" title="Ubicación"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+            </div>
+            <div class="npc-privacy-pub">
+              <select id="postPrivacy">
+                <option value="public">🌍 Público</option>
+                <option value="friends">👥 Amigos</option>
+                <option value="private">🔒 Solo yo</option>
+              </select>
+              <button class="btn-grad-sm" id="btnPublish" onclick="publishPost()">Publicar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <input type="file" id="npFileInput" accept="image/*" class="hidden" onchange="handleNpImage(event)" />
+    </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div id="commentModal" class="modal-bg hidden" onclick="closeCommentsBg(event)">
+    <div class="modal-box modal-wide" id="commentBox">
+      <div class="modal-header">
+        <h3>Comentarios</h3>
+        <button class="modal-close" onclick="closeCommentsFn()">✕</button>
+      </div>
+      <div id="commentPostPreview"></div>
+      <div id="commentsList" class="comments-scroll"></div>
+      <div class="comment-compose">
+        <div class="cc-avatar" id="ccAvatar"></div>
+        <input type="text" id="commentInput" placeholder="Escribe un comentario…" onkeydown="commentKey(event)" />
+        <button class="btn-grad-sm" onclick="submitComment()">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="editModal" class="modal-bg hidden" onclick="closeEditBg(event)">
+    <div class="modal-box" id="editBox">
+      <div class="modal-header">
+        <h3>Editar Perfil</h3>
+        <button class="modal-close" onclick="closeEditFn()">✕</button>
+      </div>
+      <form onsubmit="saveProfile(event)" style="padding:20px;display:flex;flex-direction:column;gap:16px">
+        <div class="avatar-upload-zone" onclick="triggerAvatarUpload()">
+          <div class="auz-current" id="auzCurrent"></div>
+          <div class="auz-overlay">📷 Cambiar foto</div>
+        </div>
+        <input type="file" id="avatarFile" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+        <div class="field-row">
+          <div class="field-group"><label>Nombre completo</label><input type="text" id="editName" required /></div>
+          <div class="field-group"><label>Usuario</label><input type="text" id="editUsername" required /></div>
+        </div>
+        <div class="field-group"><label>Biografía <small>(máx. 160 caracteres)</small></label><textarea id="editBio" maxlength="160" rows="3"></textarea></div>
+        <div class="field-group"><label>Sitio web</label><input type="url" id="editWebsite" placeholder="https://tuweb.com" /></div>
+        <div class="field-group"><label>Ubicación</label><input type="text" id="editLocation" placeholder="Ciudad, País" /></div>
+        <button type="submit" class="btn-grad">Guardar cambios</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div id="shareModal" class="modal-bg hidden" onclick="closeShareBg(event)">
+    <div class="modal-box modal-sm" id="shareBox">
+      <div class="modal-header">
+        <h3>Compartir</h3>
+        <button class="modal-close" onclick="closeShareFn()">✕</button>
+      </div>
+      <div class="share-grid">
+        <button class="share-opt" onclick="shareVia('copy')"><span class="so-icon">🔗</span><span>Copiar enlace</span></button>
+        <button class="share-opt" onclick="shareVia('story')"><span class="so-icon">📖</span><span>Historia</span></button>
+        <button class="share-opt" onclick="shareVia('whatsapp')"><span class="so-icon">💬</span><span>WhatsApp</span></button>
+        <button class="share-opt" onclick="shareVia('twitter')"><span class="so-icon">🐦</span><span>X / Twitter</span></button>
+        <button class="share-opt" onclick="shareVia('facebook')"><span class="so-icon">📘</span><span>Facebook</span></button>
+        <button class="share-opt" onclick="shareVia('dm')"><span class="so-icon">✉️</span><span>Mensaje DM</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Detail Modal -->
+  <div id="postDetailModal" class="modal-bg hidden" onclick="closePostDetailBg(event)">
+    <div class="modal-box modal-wide" id="postDetailBox">
+      <div class="modal-header">
+        <h3>Publicación</h3>
+        <button class="modal-close" onclick="closePostDetailFn()">✕</button>
+      </div>
+      <div id="postDetailInner" style="overflow-y:auto;max-height:70vh"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
